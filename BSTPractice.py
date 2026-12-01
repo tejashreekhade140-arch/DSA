@@ -59,6 +59,28 @@ class BST:
             else:
                 temp=temp.right
         return False
+    def delete(self,temp,value):
+        if temp is None:
+            return temp 
+        if value<temp.data:
+            temp.left=self.delete(temp.left,value)
+        elif value>temp.data:
+            temp.right=self.delete(temp.right,value)
+        else:
+            if temp.left is None:
+                return temp.right
+            if temp.right is None:
+                return temp.left
+            
+            succ=self.get_successor(temp)
+            temp.data=succ.data
+            temp.right=self.delete(temp.right,succ.data)
+        return temp 
+    def get_successor(self,temp):
+        temp=temp.right
+        while temp.left is not None:
+            temp=temp.left
+        return temp
 
 bst=BST()
 nob=[20,30,10,5,40,55,2]
@@ -78,3 +100,7 @@ if bst.search(30):
     print("\n Found")
 else:
     print("\n Not Found")
+
+bst.delete(bst.root,55)
+print("\nAfter deleting a node")
+bst.inorder(bst.root)
